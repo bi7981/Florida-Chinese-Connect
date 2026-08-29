@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+    <title>佛州华人互动网 | Florida Chinese Connect</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fb;
+            color: #1e2a3a;
+            line-height: 1.5;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            background: linear-gradient(145deg, #0b2942 0%, #1a4b6d 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            font-size: 32px;
+            color: #ffc857;
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+        .logo-sub {
+            font-size: 13px;
+            opacity: 0.85;
+            font-weight: 300;
+            margin-left: 6px;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .search-box i {
+            color: #bcd9f0;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 6px 0;
+            width: 140px;
+            font-size: 14px;
+        }
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.65);
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: #ffb347;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0b2942;
+            cursor: default;
+        }
+        .btn-login {
+            background: white;
+            color: #0b2942;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-login:hover {
+            background: #ffe28c;
+        }
+
+        /* ===== Navigation ===== */
+        .nav-bar {
+            background: white;
+            padding: 10px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            border-bottom: 1px solid #dce5ef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .nav-item {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 6px 2px;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-item i {
+            color: #3579a0;
+        }
+        .nav-item.active {
+            border-bottom-color: #0b2942;
+            color: #0b2942;
+        }
+        .nav-item:hover {
+            border-bottom-color: #598bb3;
+            color: #1a4b6d;
+        }
+
+        /* ===== Main Container ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        /* ===== Hero / Banner ===== */
+        .hero-banner {
+            background: linear-gradient(135deg, #e6f0fa 0%, #cfe2f0 100%);
+            border-radius: 24px;
+            padding: 28px 34px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 14px rgba(26,75,109,0.08);
+        }
+        .hero-text h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0b2942;
+        }
+        .hero-text p {
+            font-size: 17px;
+            margin-top: 8px;
+            color: #254e6b;
+        }
+        .hero-cta {
+            background: #0b2942;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(11,41,66,0.2);
+        }
+        .hero-cta:hover {
+            background: #1a4b6d;
+            transform: scale(1.01);
+        }
+
+        /* ===== Quick Links Grid ===== */
+        .section-title {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #122b3e;
+        }
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 38px;
+        }
+        .quick-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: all 0.2s ease;
+            border: 1px solid #e9edf4;
+            cursor: pointer;
+        }
+        .quick-card i {
+            font-size: 34px;
+            color: #25678a;
+            margin-bottom: 8px;
+        }
+        .quick-card span {
+            display: block;
+            font-weight: 600;
+            color: #1e3b4f;
+        }
+        .quick-card small {
+            display: block;
+            color: #617e94;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        .quick-card:hover {
+            transform: translateY(-4px);
+            border-color: #90b9d4;
+            box-shadow: 0 12px 20px rgba(37,103,138,0.06);
+        }
+
+        /* ===== Two Column Layout ===== */
+        .two-col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-bottom: 42px;
+        }
+        .col-left {
+            flex: 2;
+            min-width: 280px;
+        }
+        .col-right {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* ===== Post Feed ===== */
+        .feed-card {
+            background: white;
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            border: 1px solid #e9edf4;
+            transition: 0.1s;
+        }
+        .feed-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .feed-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #568db3;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .feed-user {
+            font-weight: 650;
+        }
+        .feed-time {
+            font-size: 13px;
+            color: #68869e;
+            margin-left: auto;
+        }
+        .feed-content {
+            margin: 8px 0 12px 0;
+            font-size: 15px;
+        }
+        .feed-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        .tag {
+            background: #eaf1f9;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #1f5272;
+        }
+        .feed-actions {
+            display: flex;
+            gap: 24px;
+            color: #54758e;
+            font-size: 14px;
+            margin-top: 10px;
+            border-top: 1px solid #ecf2f7;
+            padding-top: 10px;
+        }
+        .feed-actions i {
+            margin-right: 4px;
+        }
+
+        /* ===== Sidebar Widgets ===== */
+        .widget {
+            background: white;
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            border: 1px solid #e9edf4;
+        }
+        .widget h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            border-left: 4px solid #0b2942;
+            padding-left: 12px;
+        }
+        .event-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            align-items: flex-start;
+        }
+        .event-date {
+            background: #dfebf5;
+            border-radius: 12px;
+            padding: 6px 10px;
+            text-align: center;
+            min-width: 48px;
+            font-weight: 700;
+            color: #0b2942;
+            line-height: 1.2;
+        }
+        .event-date .day {
+            font-size: 18px;
+        }
+        .event-info {
+            flex: 1;
+        }
+        .event-info strong {
+            display: block;
+        }
+        .event-info small {
+            color: #627e96;
+        }
+        .classified-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #dee7f0;
+        }
+        .classified-item:last-child {
+            border-bottom: none;
+        }
+        .price {
+            color: #17633a;
+            font-weight: 600;
+        }
+
+        .footer {
+            background: #0b2942;
+            color: #cbdbe9;
+            padding: 28px 24px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        .footer a {
+            color: #9fc5e0;
+            text-decoration: none;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 10px 0 8px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .search-box input {
+                width: 100px;
+            }
+            .hero-text h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="logo-area">
+        <i class="fas fa-palm-tree logo-icon"></i>
+        <span class="logo-text">佛州华人圈</span>
+        <span class="logo-sub">Florida Chinese Connect</span>
+    </div>
+    <div class="header-right">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="找活动、二手、话题..." />
+        </div>
+        <div class="user-profile">
+            <div class="avatar">王</div>
+            <button class="btn-login"><i class="fas fa-user-plus"></i> 注册 / 登录</button>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="nav-bar">
+    <a href="#" class="nav-item active"><i class="fas fa-home"></i>首页</a>
+    <a href="#" class="nav-item"><i class="fas fa-calendar-alt"></i>同城活动</a>
+    <a href="#" class="nav-item"><i class="fas fa-store"></i>二手市场</a>
+    <a href="#" class="nav-item"><i class="fas fa-users"></i>老乡群</a>
+    <a href="#" class="nav-item"><i class="fas fa-briefcase"></i>工作招聘</a>
+    <a href="#" class="nav-item"><i class="fas fa-hotel"></i>房屋租售</a>
+    <a href="#" class="nav-item"><i class="fas fa-utensils"></i>美食探店</a>
+</nav>
+
+<div class="container">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <div class="hero-text">
+            <h1><i class="fas fa-sun" style="color:#f5b342;"></i> 欢迎来到佛州华人互动网</h1>
+            <p>奥兰多 · 迈阿密 · 坦帕 · 杰克逊维尔 · 盖恩斯维尔</p>
+        </div>
+        <button class="hero-cta"><i class="fas fa-plus-circle"></i> 发布信息</button>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="section-title"><i class="fas fa-th-large"></i> 快捷服务</div>
+    <div class="quick-grid">
+        <div class="quick-card"><i class="fas fa-calendar-check"></i><span>本地活动</span><small>周末聚会</small></div>
+        <div class="quick-card"><i class="fas fa-car-side"></i><span>顺风车</span><small>跨城市</small></div>
+        <div class="quick-card"><i class="fas fa-hand-holding-usd"></i><span>二手闲置</span><small>便宜出</small></div>
+        <div class="quick-card"><i class="fas fa-chalkboard-teacher"></i><span>课后辅导</span><small>中文/数学</small></div>
+        <div class="quick-card"><i class="fas fa-paw"></i><span>宠物交流</span><small>领养寄养</small></div>
+        <div class="quick-card"><i class="fas fa-plane-departure"></i><span>回国带物</span><small>行李拼单</small></div>
+    </div>
+
+    <!-- Two Column: Feed + Sidebar -->
+    <div class="two-col">
+        <!-- Left: Feed -->
+        <div class="col-left">
+            <div class="section-title"><i class="fas fa-stream"></i> 最新热帖</div>
+
+            <!-- Post 1 -->
+            <div class="feed-card">
+                <div class="feed-header">
+                    <div class="feed-avatar">L</div>
+                    <span class="feed-user">李姐在奥兰多</span>
+                    <span class="feed-time"><i class="far fa-clock"></i> 2小时前</span>
+                </div>
+                <div class="feed-content">
+                    🎃 这周六Lake Eola公园有中秋夜市！月饼、灯笼、汉服走秀～ 带娃来玩呀！
+                </div>
+                <div class="feed-tags">
+                    <span class="tag">#奥兰多</span>
+                    <span class="tag">#中秋活动</span>
+                    <span class="tag">#免费</span>
+                </div>
+                <div class="feed-actions">
+                    <span><i class="far fa-heart"></i> 28</span>
+                    <span><i class="far fa-comment"></i> 15</span>
+                    <span><i class="far fa-share-square"></i> 分享</span>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="feed-card">
+                <div class="feed-header">
+                    <div class="feed-avatar">张</div>
+                    <span class="feed-user">迈阿密小张</span>
+                    <span class="feed-time"><i class="far fa-clock"></i> 昨天</span>
+                </div>
+                <div class="feed-content">
+                    求推荐靠谱的修车行，Honda保养+空调不冷，坐标Coral Gables附近🙏
+                </div>
+                <div class="feed-tags">
+                    <span class="tag">#迈阿密</span>
+                    <span class="tag">#汽车维修</span>
+                    <span class="tag">#求助</span>
+                </div>
+                <div class="feed-actions">
+                    <span><i class="far fa-heart"></i> 12</span>
+                    <span><i class="far fa-comment"></i> 8</span>
+                    <span><i class="far fa-share-square"></i> 分享</span>
+                </div>
+            </div>
+
+            <!-- Post 3 -->
+            <div class="feed-card">
+                <div class="feed-header">
+                    <div class="feed-avatar">王</div>
+                    <span class="feed-user">坦帕租房君</span>
+                    <span class="feed-time"><i class="far fa-clock"></i> 前天</span>
+                </div>
+                <div class="feed-content">
+                    🏡 Westchase 3房2卫 整租 $2100/月 含水费，学区好，养宠可议。9月初入住。
+                </div>
+                <div class="feed-tags">
+                    <span class="tag">#坦帕</span>
+                    <span class="tag">#房屋出租</span>
+                    <span class="tag">#Westchase</span>
+                </div>
+                <div class="feed-actions">
+                    <span><i class="far fa-heart"></i> 19</span>
+                    <span><i class="far fa-comment"></i> 6</span>
+                    <span><i class="far fa-share-square"></i> 分享</span>
+                </div>
+            </div>
+
+            <!-- Post 4 -->
+            <div class="feed-card">
+                <div class="feed-header">
+                    <div class="feed-avatar">陈</div>
+                    <span class="feed-user">Gainesville留学生</span>
+                    <span class="feed-time"><i class="far fa-clock"></i> 3天前</span>
+                </div>
+                <div class="feed-content">
+                    出一台几乎全新的Dell显示器 27寸 4K，用了两个月，$180。UF附近自取。
+                </div>
+                <div class="feed-tags">
+                    <span class="tag">#盖恩斯维尔</span>
+                    <span class="tag">#二手</span>
+                    <span class="tag">#显示器</span>
+                </div>
+                <div class="feed-actions">
+                    <span><i class="far fa-heart"></i> 23</span>
+                    <span><i class="far fa-comment"></i> 4</span>
+                    <span><i class="far fa-share-square"></i> 分享</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Sidebar -->
+        <div class="col-right">
+            <!-- Upcoming Events -->
+            <div class="widget">
+                <h3><i class="fas fa-calendar-week"></i> 近期活动</h3>
+                <div class="event-item">
+                    <div class="event-date"><span class="day">31</span> 八月</div>
+                    <div class="event-info"><strong>中秋游园会</strong><small>奥兰多 · 下午3点</small></div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date"><span class="day">05</span> 九月</div>
+                    <div class="event-info"><strong>佛州创业沙龙</strong><small>迈阿密 · 线上+线下</small></div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date"><span class="day">12</span> 九月</div>
+                    <div class="event-info"><strong>海钓爱好者聚会</strong><small>坦帕码头</small></div>
+                </div>
+            </div>
+
+            <!-- Classifieds / 二手精选 -->
+            <div class="widget">
+                <h3><i class="fas fa-tag"></i> 二手精选</h3>
+                <div class="classified-item"><strong>🍳 全新空气炸锅</strong> <span class="price">$35</span><br><small>迈阿密 · 王女士</small></div>
+                <div class="classified-item"><strong>📚 CFA一级教材</strong> <span class="price">$45</span><br><small>奥兰多 · 小李</small></div>
+                <div class="classified-item"><strong>🪑 实木餐桌+4椅</strong> <span class="price">$120</span><br><small>坦帕 · 自取</small></div>
+            </div>
+
+            <!-- Group Chats -->
+            <div class="widget">
+                <h3><i class="fas fa-comments"></i> 热门老乡群</h3>
+                <ul style="list-style:none; padding-left:0;">
+                    <li style="margin-bottom:8px;"><i class="fas fa-users" style="color:#1f6390;"></i> 奥兰多亲子群 (328人)</li>
+                    <li style="margin-bottom:8px;"><i class="fas fa-users" style="color:#1f6390;"></i> 迈阿密租房互助 (215人)</li>
+                    <li style="margin-bottom:8px;"><i class="fas fa-users" style="color:#1f6390;"></i> 全佛州二手交易 (502人)</li>
+                    <li style="margin-bottom:8px;"><i class="fas fa-users" style="color:#1f6390;"></i> 坦帕钓鱼/户外 (137人)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">关于我们</a>
+        <a href="#">用户协议</a>
+        <a href="#">隐私政策</a>
+        <a href="#">广告合作</a>
+        <a href="#">联系我们</a>
+    </div>
+    <p style="margin-top:6px;">© 2026 佛州华人互动网 FloridaChineseConnect.com  |  服务全佛州华人社区</p>
+</footer>
+
+</body>
+</html>
